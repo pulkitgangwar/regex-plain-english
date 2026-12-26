@@ -1,0 +1,82 @@
+{
+  "name": "regex-plain-english",
+  "displayName": "Regex in Plain English",
+  "description": "Hover over a regex to see a sample match and a plain-English breakdown of every part.",
+  "version": "0.1.0",
+  "publisher": "local-dev",
+  "license": "MIT",
+  "icon": "images/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/pulkitgangwar/regex-plain-english.git"
+  },
+  "bugs": {
+    "url": "https://github.com/pulkitgangwar/regex-plain-english/issues"
+  },
+  "homepage": "https://github.com/pulkitgangwar/regex-plain-english#readme",
+  "private": true,
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "regex",
+    "regexp",
+    "regular expression",
+    "explain",
+    "hover"
+  ],
+  "activationEvents": [
+    "onLanguage:javascript",
+    "onLanguage:javascriptreact",
+    "onLanguage:typescript",
+    "onLanguage:typescriptreact",
+    "onLanguage:vue",
+    "onLanguage:svelte",
+    "onLanguage:html",
+    "onLanguage:python"
+  ],
+  "main": "./dist/extension.js",
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    }
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "regexExplainer.explain",
+        "title": "Explain at Cursor or Selection",
+        "category": "Regex"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "regexExplainer.explain",
+          "when": "editorIsOpen"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "build": "esbuild src/extension.ts --bundle --platform=node --format=cjs --target=node20 --external:vscode --outfile=dist/extension.js --minify",
+    "watch": "npm run build -- --watch --sourcemap",
+    "check": "tsc",
+    "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test 'test/*.test.ts'",
+    "test:integration": "npm run build && node test/integration/launch.mjs",
+    "vscode:prepublish": "npm run check && npm run build",
+    "package": "vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@eslint-community/regexpp": "^4.12.4",
+    "@types/node": "^20.19.43",
+    "@types/vscode": "~1.90.0",
+    "@vscode/test-electron": "^4.0.0",
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.1.2"
+  }
+}
