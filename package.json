@@ -3,7 +3,7 @@
   "displayName": "Regex in Plain English",
   "description": "Hover over a regex to see a sample match and a plain-English breakdown of every part.",
   "version": "0.1.0",
-  "publisher": "local-dev",
+  "publisher": "pulkitgangwar",
   "license": "MIT",
   "icon": "images/icon.png",
   "repository": {
